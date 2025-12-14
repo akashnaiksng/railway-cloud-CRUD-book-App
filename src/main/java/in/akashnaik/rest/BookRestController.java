@@ -20,6 +20,12 @@ import in.akashnaik.service.BookService;
 public class BookRestController {
 	@Autowired
 	private BookService bookService;
+	
+	@GetMapping("/")
+	public ResponseEntity<String> getWelcomeMsg() {
+		String msg="Welcome to AKASH Book App";
+		return new ResponseEntity<>(msg, HttpStatus.OK);
+	}
 	@PostMapping("/book")
 	public ResponseEntity<String> addBook(@RequestBody Book book){
 		String msg= bookService.upsertBook(book);
